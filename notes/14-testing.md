@@ -20,4 +20,76 @@
 bun install -D vitest@latest @testing-library/react@latest happy-dom@latest
 ```
 
-The configuration in the course notes is valid for the rest.
+The configuration in the course notes is valid for the rest, except for bun I do:
+
+```json
+{
+  // ...
+  "scripts": {
+    "test": "vitest run"
+    // ...
+  }
+}
+```
+
+I can then use bun to run the tests:
+
+```bash
+bun run test
+```
+
+## `Pizza.test.jsx`
+
+He named it `Pizza.test.js` but that breaks the parser as he is rendering a React component so I named the file `Pizza.test.jsx`.
+
+## React Testing Library
+
+The instructor mentioned that instead of using CSS selectors, React Testing Library is more user-centric. This is why the method he used is called `screen.getByRole()`.
+
+See [screen](https://testing-library.com/docs/queries/about/#screen) docs for React Testing Library. Also see [About Queries](https://testing-library.com/docs/queries/about/) and [Priority](https://testing-library.com/docs/queries/about/#priority).
+
+## Stateful
+
+> [!WARNING]
+> Screen is stateful! We need to use `afterEach(cleanup)` if we want fresh state for each test.
+
+```jsx
+import { render } from "@testing-library/react"
+import { expect, test } from "vitest"
+import Pizza from "../Pizza"
+
+test("alt text renders on Pizza image", async () => {
+  const name = "My Favourite Pizza"
+  const src = "https://picsum.photos/200"
+  const screen = render(<Pizza name={name} description="super cool pizza" image={src} />)
+
+  // Screen comes from React Testing Library
+  // This object has a ton of methods
+  // getByRole is a user focused way of getting elements vs. using a CSS selector approach
+  const img = screen.getByRole("img")
+
+  expect(img.src).toBe(src)
+  expect(img.alt).toBe(name)
+})
+
+test("to have default image if none is provided", async () => {
+  const screen = render(<Pizza name={"Cool Pizza"} description="super cool pizza" />)
+  // Here screen will have Pizza components from both tests!
+
+  const img = screen.getByRole("img")
+  expect(img.src).not.toBe("")
+})
+```
+
+To fix this, add `afterEach` and `cleanup` at the top of each test file:
+
+```jsx
+// at top
+import { render, cleanup } from "@testing-library/react" // add cleanup
+import { afterEach, expect, test } from "vitest" // add afterEach
+
+// This clears the state of `screen` for each test case
+afterEach(cleanup)
+
+// ... Rest of test code...
+```
