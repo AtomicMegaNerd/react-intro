@@ -192,3 +192,82 @@ Run:
 ```bash
 bun run test:ui
 ```
+
+## Browser Testing
+
+The new hotness is [Playright](https://playwright.dev/) which we can use to do browser based tests.
+
+> [!NOTE]
+> There is good docs on why browser testing is a good idea: [Tesing Library](https://testing-library.com/docs/guiding-principles)
+
+```bash
+bun i -D @vitest/browser-playwright@latest playwright@latest vitest-browser-react@latest
+```
+
+The setup has changed a LOT from the course. This is how we need to setup our vite.config.js file:
+
+```js
+import { defineConfig } from "vite"
+import { playwright } from "@vitest/browser-playwright"
+import react from "@vitejs/plugin-react"
+import { tanstackRouter } from "@tanstack/router-plugin/vite"
+
+export default defineConfig({
+  server: {
+    // This makes it really easy to bypass CORS issues
+    proxy: {
+      "/api": {
+        target: "http://localhost:3000",
+        changeOrigin: true,
+      },
+      "/public": {
+        target: "http://localhost:3000",
+        changeOrigin: true,
+      },
+    },
+  },
+
+  test: {
+    coverage: {
+      reporter: ["text", "json", "html"],
+    },
+    projects: [
+      {
+        test: {
+          name: "happy-dom",
+          include: ["src/__tests__/**/*.node.test.jsx"],
+          environment: "happy-dom",
+        },
+      },
+      {
+        test: {
+          name: "browser",
+          include: ["src/__tests__/**/*.browser.test.jsx"],
+          browser: {
+            enabled: true,
+            provider: playwright(),
+            instances: [{ browser: "chromium" }],
+          },
+        },
+      },
+    ],
+  },
+
+  plugins: [tanstackRouter(), react()],
+})
+```
+
+Run this to install webkit at work:
+
+```fish
+NODE_EXTRA_CA_CERTS=~/Certs/ctc-combined.pem bunx playwright install webkit
+```
+
+Then run:
+
+```fish
+bun run test
+```
+
+> [!IMPORTANT]
+> We must use `chromium` if we are using the v8 library for code coverage.

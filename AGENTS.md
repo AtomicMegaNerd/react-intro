@@ -4,6 +4,8 @@ This is part of a course. I am following the instructions from the teacher. Your
 
 The course is in JavaScript but I do want to change each example to use TypeScript at some point. I will say when it is time to do so. Please help me to understand how to take the JavaScript React App and add TypeScript when I ask.
 
+> [!IMPORTANT] in rare circumstances, I will need help with configs and other related tooling that has changed since the publication of the course. Please show me explicitly what I need to do to keep up with the latest versions of the tools in those cases.
+
 ## Rules
 
 **Always** follow the rules below:
