@@ -1,5 +1,5 @@
-import { useState } from "react"
-import { useQuery } from "@tanstack/react-query"
+import { Suspense, useState } from "react"
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query"
 import { createLazyFileRoute } from "@tanstack/react-router"
 import { priceConverter } from "../useCurrency"
 import getPastOrders from "../api/getPastOrders"
@@ -12,21 +12,32 @@ export const Route = createLazyFileRoute("/past")({
 })
 
 // Wrapping PastOrdersRoute outside of the Component function so we can handle the error
+// React 19 Note: the course uses a promise but TanStack router simplifies this a lot now with
+// useSuspenseQuery
 function ErrorBoundaryWrappedPastOrderRoutes() {
+  const [page, setPage] = useState(1)
   return (
     <ErrorBoundary>
-      <PastOrdersRoute />
+      <Suspense
+        fallback={
+          <div className="past-orders">
+            <h2>Loading Past Orders …</h2>
+          </div>
+        }
+      >
+        <PastOrdersRoute page={page} setPage={setPage} />
+      </Suspense>
     </ErrorBoundary>
   )
 }
 
-function PastOrdersRoute() {
-  const [page, setPage] = useState(1)
+// We are passing in page and setPage as props now...
+function PastOrdersRoute(props) {
   const [focusedOrder, setFocusedOrder] = useState()
 
-  const { isLoading, data } = useQuery({
-    queryKey: ["past-orders", page],
-    queryFn: () => getPastOrders(page),
+  const { data } = useSuspenseQuery({
+    queryKey: ["past-orders", props.page],
+    queryFn: () => getPastOrders(props.page),
     staleTime: 30000, // caching in ms
   })
 
@@ -38,14 +49,6 @@ function PastOrdersRoute() {
     // explicit Boolean equivalent (true or false), avoiding implied truthiness.
     enabled: Boolean(focusedOrder),
   })
-
-  if (isLoading) {
-    return (
-      <div className="past-orders">
-        <h2>LOADING ... </h2>
-      </div>
-    )
-  }
 
   return (
     // If I try to put <ErrorBoundary> ... </ErrorBoundary> here wrapping this div the whole
@@ -75,11 +78,11 @@ function PastOrdersRoute() {
         </tbody>
       </table>
       <div className="pages">
-        <button disabled={page <= 1} onClick={() => setPage(page - 1)}>
+        <button disabled={props.page <= 1} onClick={() => props.setPage(props.page - 1)}>
           Previous
         </button>
-        <div>{page}</div>
-        <button disabled={data.length < 10} onClick={() => setPage(page + 1)}>
+        <div>{props.page}</div>
+        <button disabled={data.length < 10} onClick={() => props.setPage(props.page + 1)}>
           Next
         </button>
       </div>

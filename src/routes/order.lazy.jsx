@@ -64,21 +64,14 @@ function Order() {
     fetchPizzaTypes()
   }, []) // <- don't forget to set properties here or set it to []!
 
+  function addToCart() {
+    setCart([...cart, { pizza: selectedPizza, size: pizzaSize, price }])
+  }
+
   return (
     <div className="order">
       <h2>Create Order</h2>
-      <form
-        onSubmit={(e) => {
-          // NOTE: This prevents the browsers built-in submission system from firing when the submit button is clicked. Only this React onSubmit handler will fire. Otherwise both would fire.
-          e.preventDefault()
-          // This is roughly equivalent to something like ++ in haskell in that ...cart adds all
-          // of the elements from cart into a new array, adds the items defined in the remaining
-          // elements (in this case one) and returns a new array. This is not a function it is an
-          // array definition, it just feels like a function kind of. This syntax is actually
-          // pretty ridiculous if I am being honest.
-          setCart([...cart, { pizza: selectedPizza, size: pizzaSize, price }])
-        }}
-      >
+      <form action={addToCart}>
         <div>
           <div>
             <label htmlFor="pizza-type">Pizza Type</label>
