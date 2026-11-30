@@ -19,3 +19,5 @@
 ```bash
 bun install -D vitest@latest @testing-library/react@latest happy-dom@latest
 ```
+
+The configuration in the course notes is valid for the rest.

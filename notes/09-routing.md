@@ -6,6 +6,9 @@
 
 We will also use [TanStack Query](https://tanstack.com/query/latest) as well.
 
+> [!NOTE]
+> In [vite.config.js](../vite.config.js) The old `TanStackRouterVite()` is deprecated. Just import and use `tanstackRouter()` instead.
+
 ## Turning a SPA into a MPA?
 
 Not really. It does simulate it though. Everything is still client side.
@@ -51,7 +54,7 @@ import { Link } from "@tanstack/react-router"
 function Index() {
   // Imagine other tags here this is a toy example
   return <Link to="/order">Order</Link>
-})
+}
 ```
 
 ## The Cart Stays Full
