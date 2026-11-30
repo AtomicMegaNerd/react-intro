@@ -116,3 +116,9 @@ bun install -D vitest-fetch-mock@latest
 ```
 
 Example code is annotated in [contact.lazy.test.jsx](../src/__tests__/contact.lazy.test.jsx).
+
+## Testing Custom Hooks
+
+[Course Notes](https://react-v9.holt.courses/lessons/testing/testing-custom-hooks)
+
+Example code is annotated in [usePizzaOfTheDay.test.jsx](../src/__tests__/usePizzaOfTheDay.test.jsx)
