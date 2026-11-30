@@ -122,3 +122,16 @@ Example code is annotated in [contact.lazy.test.jsx](../src/__tests__/contact.la
 [Course Notes](https://react-v9.holt.courses/lessons/testing/testing-custom-hooks)
 
 Example code is annotated in [usePizzaOfTheDay.test.jsx](../src/__tests__/usePizzaOfTheDay.test.jsx)
+
+## Snapshot Testing
+
+This is a low effort, low confidence way of testing. He doesn't love these, but it is so easy to do that some people do use them. It renders the whole component, checks it as a snapshot, re-renders, and checks nothing changed
+
+> [!IMPORTANT]
+> Do not add `src/__tests__/__snapshots__` to `.gitignore` as we do check these in to ensure that the components do not change even after commits are made to the code.
+
+If we need to update our snapshot:
+
+```bash
+bun run test -- -u
+```
