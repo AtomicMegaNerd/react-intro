@@ -125,6 +125,8 @@ Example code is annotated in [usePizzaOfTheDay.test.jsx](../src/__tests__/usePiz
 
 ## Snapshot Testing
 
+[Course Notes](https://react-v9.holt.courses/lessons/testing/snapshot-testing)
+
 This is a low effort, low confidence way of testing. He doesn't love these, but it is so easy to do that some people do use them. It renders the whole component, checks it as a snapshot, re-renders, and checks nothing changed
 
 > [!IMPORTANT]
@@ -135,3 +137,5 @@ If we need to update our snapshot:
 ```bash
 bun run test -- -u
 ```
+
+The instructor states snapshot testing can be useful to make sure the shape of the API responses match what we expect on the front-end.
