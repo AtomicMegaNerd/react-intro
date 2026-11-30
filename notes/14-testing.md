@@ -149,3 +149,46 @@ The instructor states snapshot testing can be useful to make sure the shape of t
 ```bash
 bun i -D @vitest/coverage-v8@latest
 ```
+
+Add the following to the test section in [vite.config.js](../vite.config.js):
+
+```js
+  test: {
+    environment: "happy-dom",
+    coverage: {
+      reporter: ["text", "json", "html"],
+    },
+  },
+```
+
+Then add the following to scripts in [package.json](../package.json):
+
+```json
+"coverage": "vitest --coverage",
+```
+
+```bash
+bun run coverage
+```
+
+## UI Testsing
+
+[Course Notes](https://react-v9.holt.courses/lessons/testing/vitest-ui)
+
+[Vitest UI](https://vitest.dev/guide/ui.html)
+
+```fish
+bun i -D @vitest/ui@latest
+```
+
+Then add this to scripts in [package.json](../package.json):
+
+```json
+"test:ui": "vitest --ui"
+```
+
+Run:
+
+```bash
+bun run test:ui
+```
