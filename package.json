@@ -26,11 +26,14 @@
     "@tanstack/react-query-devtools": "^5.108.4",
     "@tanstack/react-router-devtools": "^1.167.4",
     "@tanstack/router-plugin": "1.169.0",
+    "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "^6.3.0",
+    "happy-dom": "^21.0.4",
     "oxfmt": "^0.74.0",
     "oxlint": "^1.95.0",
     "typescript": "^7.0.2",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   },
   "allowScripts": {
     "@vitejs/plugin-react@6.1.2": true,
