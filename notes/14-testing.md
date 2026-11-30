@@ -139,3 +139,13 @@ bun run test -- -u
 ```
 
 The instructor states snapshot testing can be useful to make sure the shape of the API responses match what we expect on the front-end.
+
+## Test Coverageo
+
+[Course Notes](https://react-v9.holt.courses/lessons/testing/coverage)
+
+[Instanbul](https://istanbul.js.org/) was the way, but nowadays v8 is much faster/better.
+
+```bash
+bun i -D @vitest/coverage-v8@latest
+```
