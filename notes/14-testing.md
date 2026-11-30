@@ -93,3 +93,14 @@ afterEach(cleanup)
 
 // ... Rest of test code...
 ```
+
+## Notes on Testing with React
+
+This is what the instructor recommendas when testing React applications.
+
+- Focus on testing functionality and not implementation. Make the tests interact like a user not a developer. This is a principle not a rule.
+- UI's always change. Make the tests flexible and don't spin wheels writing unneeded tests on components that will likely change.
+- Whenever a bug is found, it is a good idea to write a test that triggers the bug.
+- Focus on testing the most important parts of the app.
+- Tests should have a shelf life. Delete tests that are no longer useful.
+- Fix or delete flaky tests. Bad tests are worse than no tests.

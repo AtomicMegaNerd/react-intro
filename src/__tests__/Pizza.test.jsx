@@ -1,21 +1,21 @@
 import { render, cleanup } from "@testing-library/react"
 import { afterEach, expect, test } from "vitest"
 import Pizza from "../Pizza"
+import defaultImg from "../assets/default.webp"
 
 // This clears the state of `screen` for each test case
 afterEach(cleanup)
 
 test("alt text renders on Pizza image", async () => {
   const name = "My Favourite Pizza"
-  const src = "https://picsum.photos/200"
-  const screen = render(<Pizza name={name} description="super cool pizza" image={src} />)
+  const screen = render(<Pizza name={name} description="super cool pizza" image={defaultImg} />)
 
   // Screen comes from React Testing Library
   // This object has a ton of methods
   // getByRole is a user focused way of getting elements vs. using a CSS selector approach
   const img = screen.getByRole("img")
 
-  expect(img.src).toBe(src)
+  expect(img.getAttribute("src")).toBe(defaultImg)
   expect(img.alt).toBe(name)
 })
 
