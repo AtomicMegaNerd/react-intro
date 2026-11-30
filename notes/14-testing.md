@@ -257,10 +257,10 @@ export default defineConfig({
 })
 ```
 
-Run this to install webkit at work:
+Run this to install Chromium at work:
 
 ```fish
-NODE_EXTRA_CA_CERTS=~/Certs/ctc-combined.pem bunx playwright install webkit
+NODE_EXTRA_CA_CERTS=~/Certs/ctc-combined.pem bunx playwright install chromium
 ```
 
 Then run:
@@ -271,3 +271,15 @@ bun run test
 
 > [!IMPORTANT]
 > We must use `chromium` if we are using the v8 library for code coverage.
+
+### Where to put `await`
+
+On the current version the example tests are out-of-date. We need to put `await` in front of the calls to `render`:
+
+```jsx
+// await goes here...
+const screen = await render(<RouterProvider router={router}></RouterProvider>)
+
+// Not here anymore
+const itemsInCart = screen.getByTestId("cart-number")
+```

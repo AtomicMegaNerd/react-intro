@@ -15,6 +15,7 @@ The course is in JavaScript but I do want to change each example to use TypeScri
 - **NEVER nitpick** over minor choices in wording. I often choose words not for exact precision, but because I understand them.
 - Stick to what the course material covers, do not add advanced concepts I am not ready for or have not been covered yet.
 - Do internalize this principle: **pedantry is antithetical to learning.**
+- Never ever use the word `caveat`.
 
 ## Tools
 
