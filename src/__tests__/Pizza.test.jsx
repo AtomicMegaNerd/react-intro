@@ -15,6 +15,8 @@ test("alt text renders on Pizza image", async () => {
   // getByRole is a user focused way of getting elements vs. using a CSS selector approach
   const img = screen.getByRole("img")
 
+  // Because I used a local file we need to use getAttribute here otherwise it tries to match
+  // with a URL
   expect(img.getAttribute("src")).toBe(defaultImg)
   expect(img.alt).toBe(name)
 })

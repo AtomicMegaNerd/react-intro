@@ -6,7 +6,7 @@
 
 [Vitest](https://vitest.dev) is a popular test runner from the developers behind Vite. It is a drop in replacement for [Jest](https://jestjs.io) which previous versions of the course used.
 
-## `@testing-lbrary/react`
+## `@testing-library/react`
 
 [React Testing Library](https://testing-library.com/docs/react-testing-library) is the recommended way to test React applications.
 
@@ -96,7 +96,7 @@ afterEach(cleanup)
 
 ## Notes on Testing with React
 
-This is what the instructor recommendas when testing React applications.
+This is what the instructor recommends when testing React applications.
 
 - Focus on testing functionality and not implementation. Make the tests interact like a user not a developer. This is a principle not a rule.
 - UI's always change. Make the tests flexible and don't spin wheels writing unneeded tests on components that will likely change.
@@ -104,3 +104,15 @@ This is what the instructor recommendas when testing React applications.
 - Focus on testing the most important parts of the app.
 - Tests should have a shelf life. Delete tests that are no longer useful.
 - Fix or delete flaky tests. Bad tests are worse than no tests.
+
+## Mocking
+
+[Course Notes](https://react-v9.holt.courses/lessons/testing/testing-user-interaction)
+
+For this project we will use `vitest-fetch-mock`.
+
+```bash
+bun install -D vitest-fetch-mock@latest
+```
+
+Example code is annotated in [contact.lazy.test.jsx](../src/__tests__/contact.lazy.test.jsx).
