@@ -74,7 +74,7 @@ The React developers don't want folks using `Suspense` directly, but they do enc
 
 [Course Notes](https://react-v9.holt.courses/lessons/whats-next/react-compiler)
 
-[useMemo](https://react.dev/reference/react/useMemo) and the use cache the result of calculation between re-renders.
+[useMemo](https://react.dev/reference/react/useMemo) caches the result of a calculation between re-renders.
 [useCallback](https://react.dev/reference/react/useCallback) caches a function definition between re-renders.
 
 ### Installation
@@ -82,7 +82,7 @@ The React developers don't want folks using `Suspense` directly, but they do enc
 React Compiler does static analysis to enable these optimizations for you.
 
 > [!NOTE]
-> Add `"use no memo"` to the top of a file to disable memoization for the components in that file.
+> Add `"use no memo"` to disable memoization for a specific component.
 
 The instructions for installation are a bit different with my setup.
 
