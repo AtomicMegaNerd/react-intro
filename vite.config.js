@@ -1,6 +1,7 @@
 import { defineConfig } from "vite"
 import { playwright } from "@vitest/browser-playwright"
-import react from "@vitejs/plugin-react"
+import babel from "@rolldown/plugin-babel"
+import react, { reactCompilerPreset } from "@vitejs/plugin-react"
 import { tanstackRouter } from "@tanstack/router-plugin/vite"
 
 export default defineConfig({
@@ -44,5 +45,5 @@ export default defineConfig({
     ],
   },
 
-  plugins: [tanstackRouter(), react()],
+  plugins: [tanstackRouter(), react(), babel({ presets: [reactCompilerPreset()] })],
 })

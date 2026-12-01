@@ -56,7 +56,7 @@ Updated the code. See notes for examples.
 
 [Course Notes](https://react-v9.holt.courses/lessons/whats-next/use-and-suspense)
 
-The idea behind Suspense is that a React component can start rendering and then suspend itself if all its data hasn't loaded yet.
+The idea behind `Suspense` is that a React component can start rendering and then suspend itself if all its data hasn't loaded yet.
 
 The React developers don't want folks using `Suspense` directly, but they do encourage developers to use libraries that use it. TanStack Query is an example.
 
@@ -69,3 +69,52 @@ The React developers don't want folks using `Suspense` directly, but they do enc
 - [use](https://react.dev/reference/react/use) has other uses (pun intended). See docs.
 
 > [!IMPORTANT] Unlike other hooks `use` **can** be used in conditionals and loops.
+
+## React Compiler
+
+[Course Notes](https://react-v9.holt.courses/lessons/whats-next/react-compiler)
+
+[useMemo](https://react.dev/reference/react/useMemo) and the use cache the result of calculation between re-renders.
+[useCallback](https://react.dev/reference/react/useCallback) caches a function definition between re-renders.
+
+### Installation
+
+React Compiler does static analysis to enable these optimizations for you.
+
+> [!NOTE]
+> Add `"use no memo"` to the top of a file to disable memoization for the components in that file.
+
+The instructions for installation are a bit different with my setup.
+
+```fish
+bun add -D @rolldown/plugin-babel @babel/core babel-plugin-react-compiler
+```
+
+Add the new imports to [vite.config.js](../vite.config.js):
+
+```js
+import babel from "@rolldown/plugin-babel"
+import react, { reactCompilerPreset } from "@vitejs/plugin-react"
+
+export default defineConfig({
+  // ... other code
+
+  // Replace plug-ins section with
+  plugins: [tanstackRouter(), react(), babel({ presets: [reactCompilerPreset()] })],
+})
+```
+
+### Checking The Codebase
+
+We can run a health check to determine if the current code base is suitable for React Compiler:
+
+```fish
+fsh ❯ bunx react-compiler-healthcheck
+Successfully compiled 10 out of 10 components.
+StrictMode usage found.
+Found no usage of incompatible libraries.
+```
+
+### Talk on React
+
+[Lauren Tan React Talk](https://www.youtube.com/live/T8TZQ6k4SLE?t=12020s)
